@@ -1,5 +1,11 @@
 # Changelog ECEF
 
+## v0.4.0 — Context MCP Server
+
+- Server locale stdio JSON-RPC/MCP, risorsa contestuale e strumento di lettura sintetico.
+- Nessuna rete, nessun accesso ai dati reali, nessuna scrittura; filtro delle fonti non pubbliche.
+- Implementazione dimostrativa del sottoinsieme MCP 2025-03-26, non certificata per interoperabilità.
+
 ## v0.3.0 — Context Discovery Toolkit
 
 - Import strutturato di note sintetiche, generazione di una bozza nelle dieci dimensioni e rilevazione delle lacune.
