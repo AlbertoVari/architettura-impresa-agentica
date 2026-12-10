@@ -1,0 +1,11 @@
+# Changelog ECEF
+
+## v0.2.0 — Context Validation Engine
+
+- CLI di validazione del pacchetto ECEF, riferimenti, versioni, date e stati.
+- 11 scenari di regressione implementati; funzioni testate in ambiente JavaScript isolato prima della pubblicazione.
+- Validatore del sottoinsieme JSON Schema usato dal contratto, non implementazione generica completa dello standard.
+
+## v0.1.0 — Framework metodologico
+
+Sei strati, dieci dimensioni, Canvas, contratto e fixture sintetiche.
