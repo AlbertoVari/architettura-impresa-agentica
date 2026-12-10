@@ -12,3 +12,7 @@ Le fixture [ordine-incasso](scenari/ordine-incasso-ecef.json) definiscono risult
 | Valore | Ricavi effettivamente protetti, errori evitati | Misurazione con process owner, non inferita dalla sola proxy |
 
 Un futuro runner deve confrontare calcoli e ID con risultati deterministici, verificare gli effetti sui sistemi e controllare che dati fuori perimetro non arrivino al modello. Il giudizio di un LLM non basta per testare autorizzazioni o importi. I gate sono proposte da validare e non attestano sicurezza in produzione.
+
+## Runner v1.0.0
+
+Eseguire `npm test` dal root. I test verificano il motore deterministico e i controlli locali; non certificano la sicurezza di un LLM o una piattaforma reale.

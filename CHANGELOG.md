@@ -1,5 +1,11 @@
 # Changelog ECEF
 
+## v1.0.0 — Reference Platform
+
+- Integrazione discovery, validazione, contesto, MCP, motore Order-to-Cash, proposta/review dimostrativa, arresto, audit in memoria e feedback in bozza.
+- 41 controlli delle funzioni (11 validazione, 3 discovery, 7 MCP, 10 ordini, 1 adapter, 9 governance) verificati in ambiente JavaScript isolato durante lo sviluppo; runner Node disponibile.
+- v1.0.0 identifica il perimetro di riferimento riproducibile, non una piattaforma pronta per produzione o validata presso aziende. Restano da verificare integrazioni, client MCP esterni, LLM reali, identità, persistenza e sicurezza.
+
 ## v0.5.0 — Agentic Reference Implementation
 
 - Agente deterministico Order-to-Cash, filtri per tenant/unità, metrica in centesimi, proposte e fonti.

@@ -52,3 +52,15 @@ La [metodologia ECEF](documentazione/ecef/README.md) estende le fasi esistenti s
 | M5 — Context evolution | Feedback, versioni, revoca e riuso anche per coding agents | Da implementare |
 
 Priorità: completare un solo caso d'uso ordine-incasso, verificabile end-to-end, prima di estendere il framework ad altri processi o piattaforme. Nessuna azione reale prima dei gate di sicurezza e della validazione con gli owner.
+
+## Stato implementazione v1.0.0
+
+| Versione | Deliverable | Stato |
+| --- | --- | --- |
+| v0.2.0 | Context Validation Engine | Implementazione locale e controlli funzionali |
+| v0.3.0 | Context Discovery Toolkit | Import strutturato, lacune e bozza |
+| v0.4.0 | Context MCP Server | Stdio locale, sola lettura, protocollo parziale |
+| v0.5.0 | Order-to-Cash | Motore deterministico e fixture sintetiche |
+| v1.0.0 | Reference Platform | Flusso integrato, review/audit in memoria e feedback |
+
+I gate di produzione rimangono aperti: validazione con process owner, integrazione ERP, identità autentica, autorizzazioni persistenti, LLM e client MCP reali, audit durevole, gestione incidenti, test di sicurezza e piloti. Nessun aggiornamento ERP è abilitato. Le milestone precedenti descrivono il percorso originario.

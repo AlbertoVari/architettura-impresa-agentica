@@ -1,6 +1,6 @@
 {
   "name": "prontoagente-ecef",
-  "version": "0.5.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,6 +11,7 @@
     "validate": "node scripts/validate.mjs",
     "discover": "node scripts/discover.mjs",
     "mcp": "node scripts/mcp-stdio.mjs",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "platform": "node scripts/platform.mjs"
   }
 }

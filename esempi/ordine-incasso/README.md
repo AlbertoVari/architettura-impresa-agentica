@@ -1,6 +1,6 @@
 # Pilota ECEF — eccezioni ordine-incasso
 
-Questo è il primo caso d'uso già proposto nel [README principale](../../README.md), ora espresso come pacchetto di contesto. I dati, le regole e i ruoli sono sintetici e illustrativi. Non esiste ancora un ERP simulato o un agente eseguibile in questa revisione.
+Questo è il primo caso d'uso già proposto nel [README principale](../../README.md), ora espresso come pacchetto di contesto. I dati, le regole e i ruoli sono sintetici e illustrativi. La v1.0.0 include un motore deterministico locale sulla fixture ERP sintetica; non esegue transazioni reali né interpreta richieste arbitrarie.
 
 ## Domanda
 
@@ -26,3 +26,7 @@ Quali ordini bloccati mettono maggiormente a rischio il fatturato? Spiega cause,
 Costruire un ERP simulato e un servizio di lettura autorizzato, un resolver del contesto e un calcolo deterministico della metrica. Il modello linguistico prepara spiegazioni e proposte su dati già filtrati. Eseguire i test di regressione prima di passare a proposte con approvazione. La validazione funzionale richiede il responsabile del processo e il controller.
 
 La fase futura di azione richiederà contratti distinti, approvazioni autentiche, verifica dello stato al momento dell'esecuzione, idempotenza e strategie di compensazione. Non è abilitata dal presente pacchetto.
+
+## Esecuzione v1.0.0
+
+Dal root: `npm run demo`, `npm run platform`, `npm test`. Nessuna azione reale abilitata.

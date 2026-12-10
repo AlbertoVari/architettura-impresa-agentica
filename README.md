@@ -6,6 +6,19 @@ Questo repository propone un modello aperto per trasformare un'azienda tradizion
 
 ## ProntoAgente – Enterprise Context Engineering Framework (ECEF)
 
+**v1.0.0 — implementazione di riferimento locale, dati sintetici.**
+
+```sh
+npm test
+npm run validate
+npm run discover
+npm run demo
+npm run platform
+npm run --silent mcp
+```
+
+Node.js >=20, nessuna dipendenza esterna. [Guida tecnica](documentazione/ecef/implementazione.md) · [Changelog](CHANGELOG.md). La versione software non equivale a validazione presso imprese reali.
+
 L'architettura dei sei strati descrive **come funziona l'impresa agentica**. ECEF descrive **come acquisire, formalizzare, validare, distribuire e mantenere il contesto aziendale** necessario al suo funzionamento.
 
 Il contesto attraversa i sei strati e costituisce un patrimonio riutilizzabile, non un settimo strato. Le dieci dimensioni ECEF (strategia, capability, processi, dominio, semantica, decisioni, organizzazione, applicazioni, governance e apprendimento) alimentano sia gli agenti operativi sia gli agenti di sviluppo software.
@@ -17,7 +30,7 @@ Il contesto attraversa i sei strati e costituisce un patrimonio riutilizzabile, 
 - [Enterprise Context Repository](contesto-aziendale/README.md) — schema iniziale e regole di gestione.
 - [Pilota ordine-incasso](esempi/ordine-incasso/README.md) — pacchetto sintetico e [valutazioni attese](valutazioni/README.md).
 
-ECEF è una proposta metodologica in evoluzione. I contratti e gli esempi pubblicati sono documentali e dimostrativi: non costituiscono un agente operativo né una certificazione di sicurezza.
+ECEF include un prototipo eseguibile locale e deterministico su dati sintetici. Non costituisce un agente LLM validato, una soluzione produttiva o una certificazione di sicurezza.
 
 ## Perché esiste questo repository
 
@@ -161,7 +174,7 @@ Il progetto propone quattro stadi progressivi:
 
 ## Stato del progetto
 
-Il repository nasce come architettura di riferimento aperta. Il primo obiettivo è realizzare un esempio completo, piccolo ma verificabile, che dimostri il collegamento tra tutti e sei gli strati.
+Il repository nasce come architettura di riferimento aperta. La v1.0.0 fornisce un esempio locale dimostrativo; le integrazioni ERP reali e la validazione funzionale con aziende sono ancora da realizzare.
 
 ## Licenza
 
