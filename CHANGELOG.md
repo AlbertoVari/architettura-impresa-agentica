@@ -1,5 +1,10 @@
 # Changelog ECEF
 
+## v0.3.0 — Context Discovery Toolkit
+
+- Import strutturato di note sintetiche, generazione di una bozza nelle dieci dimensioni e rilevazione delle lacune.
+- Rilevazione guidata con checklist, nessuna promozione automatica a contesto approvato.
+
 ## v0.2.0 — Context Validation Engine
 
 - CLI di validazione del pacchetto ECEF, riferimenti, versioni, date e stati.
