@@ -44,3 +44,9 @@ Il ciclo di feedback permette di capire quali decisioni generano valore, dove l'
 
 Governance, sicurezza, identità, autorizzazioni, osservabilità, audit e valutazioni attraversano tutti e sei gli strati. Non costituiscono una fase finale del progetto: devono essere progettati insieme al primo caso d'uso.
 
+
+## Piano trasversale del contesto — ECEF
+
+Il [ProntoAgente ECEF](ecef/README.md) definisce il metodo di acquisizione, formalizzazione, validazione, distribuzione e manutenzione della conoscenza che alimenta i sei strati. L'Enterprise Context Repository non sostituisce ERP e data platform, né costituisce un settimo strato. Rappresenta un piano logico trasversale, versionato e governato, riutilizzabile sia dagli agenti operativi sia dagli agenti di sviluppo.
+
+La mappa dettagliata delle dieci dimensioni sui sei strati è descritta nel framework. I diagrammi originali rimangono validi come descrizione strutturale; l'architettura ECEF aggiunge una vista metodologica e del ciclo di vita del contesto.

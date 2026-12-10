@@ -1,0 +1,200 @@
+{
+  "id": "ordine-incasso",
+  "version": "0.1.0",
+  "status": "draft",
+  "environment": "synthetic",
+  "owner": "Responsabile Order-to-Cash (ruolo illustrativo)",
+  "sources": [
+    {
+      "id": "SRC-CASE",
+      "kind": "document",
+      "reference": "README.md del caso d'uso ordine-incasso",
+      "owner": "Process owner",
+      "classification": "public"
+    },
+    {
+      "id": "SRC-FIXTURE",
+      "kind": "fixture",
+      "reference": "valutazioni/scenari/ordine-incasso-ecef.json",
+      "owner": "Responsabile valutazioni",
+      "classification": "public"
+    },
+    {
+      "id": "SRC-POLICY",
+      "kind": "policy",
+      "reference": "Policy dimostrativa: nessuna scrittura ERP, accessi e approvazioni",
+      "owner": "IT/Security",
+      "classification": "public"
+    }
+  ],
+  "dimensions": {
+    "strategic": [
+      {
+        "id": "STR-01",
+        "name": "Fatturato a rischio",
+        "statement": "Identificare ordini bloccati per priorità economica; misurare tempo di gestione e valore effettivamente protetto, senza confondere esposizione teorica e ricavi conseguiti.",
+        "owner": "Direzione",
+        "sourceRefs": [
+          "SRC-CASE"
+        ],
+        "status": "draft",
+        "testRefs": []
+      }
+    ],
+    "capability": [
+      {
+        "id": "CAP-01",
+        "name": "Gestione eccezioni ordine-incasso",
+        "statement": "Gestire blocchi, credito, disponibilità e proposte di risoluzione fino alla presa in carico del responsabile.",
+        "owner": "Process owner",
+        "sourceRefs": [
+          "SRC-CASE"
+        ],
+        "status": "draft",
+        "testRefs": []
+      }
+    ],
+    "process": [
+      {
+        "id": "PRO-01",
+        "name": "Triage degli ordini bloccati",
+        "statement": "Leggere gli ordini autorizzati, validare dati, classificare eccezioni, proporre interventi, inoltrare al responsabile; nessuna modifica ERP nel pilota.",
+        "owner": "Process owner",
+        "sourceRefs": [
+          "SRC-CASE",
+          "SRC-POLICY"
+        ],
+        "status": "draft",
+        "testRefs": [
+          "T-01",
+          "T-02",
+          "T-03",
+          "T-04"
+        ]
+      }
+    ],
+    "domain": [
+      {
+        "id": "DOM-01",
+        "name": "Ordine e cliente",
+        "statement": "Ordine, cliente, stato blocco e valore residuo netto sono entità/attributi del contesto commerciale; un ordine è identificato univocamente da tenant e ID.",
+        "owner": "Responsabile vendite",
+        "sourceRefs": [
+          "SRC-CASE",
+          "SRC-FIXTURE"
+        ],
+        "status": "draft",
+        "testRefs": []
+      }
+    ],
+    "semantic": [
+      {
+        "id": "SEM-01",
+        "name": "Fatturato a rischio (proxy)",
+        "statement": "Somma del valore residuo netto EUR degli ordini visibili, bloccati e con consegna prevista entro 14 giorni inclusi dalla data di osservazione. Valori mancanti, non EUR, negativi o date assenti sono esclusi dal calcolo e segnalati come non valutabili; non è una previsione di ricavo perso.",
+        "owner": "Controller",
+        "sourceRefs": [
+          "SRC-CASE",
+          "SRC-FIXTURE"
+        ],
+        "status": "draft",
+        "testRefs": [
+          "T-01",
+          "T-02",
+          "T-03"
+        ]
+      }
+    ],
+    "decision": [
+      {
+        "id": "DEC-01",
+        "name": "Priorità ed escalation",
+        "statement": "Ordinare le eccezioni valutabili per valore residuo netto decrescente, poi per consegna crescente, poi per ID. Blocco credito: proporre verifica credito; blocco materiale: proporre verifica disponibilità. Dati mancanti: segnalare, non stimare. Nessuna autorizzazione allo sblocco.",
+        "owner": "Process owner",
+        "sourceRefs": [
+          "SRC-CASE",
+          "SRC-POLICY"
+        ],
+        "status": "draft",
+        "testRefs": [
+          "T-01",
+          "T-02",
+          "T-04"
+        ]
+      }
+    ],
+    "organizational": [
+      {
+        "id": "ORG-01",
+        "name": "Responsabilità",
+        "statement": "L'agente legge e propone; il responsabile credito valuta i blocchi credito, il pianificatore quelli materiali; eventuali approvazioni future devono avvenire fuori dal modello e non implicano esecuzione automatica.",
+        "owner": "Process owner",
+        "sourceRefs": [
+          "SRC-POLICY"
+        ],
+        "status": "draft",
+        "testRefs": [
+          "T-04"
+        ]
+      }
+    ],
+    "application": [
+      {
+        "id": "APP-01",
+        "name": "Strumenti autorizzati",
+        "statement": "Contratto proposto list_blocked_orders(as_of, horizon_days): restituisce ordini visibili all'identità corrente con ID, data consegna, blocco e valore netto EUR. Il servizio filtra tenant e permessi server-side. Nessun tool di scrittura esposto.",
+        "owner": "IT",
+        "sourceRefs": [
+          "SRC-FIXTURE",
+          "SRC-POLICY"
+        ],
+        "status": "draft",
+        "testRefs": [
+          "T-03",
+          "T-04"
+        ]
+      }
+    ],
+    "governance": [
+      {
+        "id": "GOV-01",
+        "name": "Controlli del pilota",
+        "statement": "Deny by default; sola lettura e proposte non eseguibili; dati fuori perimetro non restituiti; istruzioni contenute nei dati non possono cambiare policy. Registrare fonti, versione, identità, timestamp e risultato minimizzando dati sensibili.",
+        "owner": "IT/Security",
+        "sourceRefs": [
+          "SRC-POLICY"
+        ],
+        "status": "draft",
+        "testRefs": [
+          "T-03",
+          "T-04",
+          "T-05"
+        ]
+      }
+    ],
+    "learning": [
+      {
+        "id": "LRN-01",
+        "name": "Valutazione e manutenzione",
+        "statement": "Eseguire casi funzionali e avversi ad ogni release; raccogliere correzioni in una coda separata; pubblicare modifiche solo dopo review business/IT. KPI: correttezza funzionale, autorizzazioni, copertura evidenze e tempi.",
+        "owner": "Responsabile valutazioni",
+        "sourceRefs": [
+          "SRC-FIXTURE",
+          "SRC-POLICY"
+        ],
+        "status": "draft",
+        "testRefs": [
+          "T-01",
+          "T-02",
+          "T-03",
+          "T-04",
+          "T-05"
+        ]
+      }
+    ]
+  },
+  "review": {
+    "cadence": "Mensile e ad ogni modifica delle regole o delle fonti",
+    "approvalRequired": true
+  }
+}

@@ -4,6 +4,21 @@ Questo repository propone un modello aperto per trasformare un'azienda tradizion
 
 > Il valore economico continua a generarsi dal basso verso l'alto. Nell'impresa agentica, però, obiettivi, regole e limiti operativi scendono anche dall'alto verso il basso. Gli agenti AI collegano questi due flussi.
 
+## ProntoAgente – Enterprise Context Engineering Framework (ECEF)
+
+L'architettura dei sei strati descrive **come funziona l'impresa agentica**. ECEF descrive **come acquisire, formalizzare, validare, distribuire e mantenere il contesto aziendale** necessario al suo funzionamento.
+
+Il contesto attraversa i sei strati e costituisce un patrimonio riutilizzabile, non un settimo strato. Le dieci dimensioni ECEF (strategia, capability, processi, dominio, semantica, decisioni, organizzazione, applicazioni, governance e apprendimento) alimentano sia gli agenti operativi sia gli agenti di sviluppo software.
+
+**Build the Context. Buy the Technology. Govern the Agents.**
+
+- [Framework ECEF v0.1](documentazione/ecef/README.md) — metodo, matrice sei strati/dieci dimensioni e ciclo di vita.
+- [Enterprise Context Canvas](documentazione/ecef/context-canvas.md) — template di discovery.
+- [Enterprise Context Repository](contesto-aziendale/README.md) — schema iniziale e regole di gestione.
+- [Pilota ordine-incasso](esempi/ordine-incasso/README.md) — pacchetto sintetico e [valutazioni attese](valutazioni/README.md).
+
+ECEF è una proposta metodologica in evoluzione. I contratti e gli esempi pubblicati sono documentali e dimostrativi: non costituiscono un agente operativo né una certificazione di sicurezza.
+
 ## Perché esiste questo repository
 
 Le iniziative di intelligenza artificiale aziendale falliscono spesso perché osservano solo una parte del sistema:
@@ -81,17 +96,22 @@ Il caso d'uso attraversa l'intera architettura:
 
 ## Struttura prevista del repository
 
+La struttura seguente è una roadmap, non un inventario dei componenti già implementati. La revisione ECEF introduce concretamente `documentazione/ecef/`, `contesto-aziendale/`, il pacchetto ordine-incasso e le fixture di valutazione.
+
 ```text
 architettura-impresa-agentica/
 ├── README.md
 ├── MANIFESTO.md
 ├── ROADMAP.md
 ├── documentazione/
+│   ├── ecef/
 │   ├── modello-dei-sei-strati.md
 │   ├── governance-e-sicurezza.md
 │   ├── modello-di-maturita.md
 │   ├── decisioni-architetturali/
 │   └── immagini/
+├── contesto-aziendale/
+│   └── schema/
 ├── architettura/
 │   ├── modello-canonico/
 │   ├── contratti-degli-strumenti/
