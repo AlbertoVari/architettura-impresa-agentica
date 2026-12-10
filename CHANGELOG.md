@@ -1,5 +1,11 @@
 # Changelog ECEF
 
+## v0.5.0 — Agentic Reference Implementation
+
+- Agente deterministico Order-to-Cash, filtri per tenant/unità, metrica in centesimi, proposte e fonti.
+- 10 controlli funzionali e avversi e adapter opzionale per una spiegazione linguistica non autorevole.
+- Strumento MCP order_exposure in sola lettura; nessuna integrazione ERP reale.
+
 ## v0.4.0 — Context MCP Server
 
 - Server locale stdio JSON-RPC/MCP, risorsa contestuale e strumento di lettura sintetico.

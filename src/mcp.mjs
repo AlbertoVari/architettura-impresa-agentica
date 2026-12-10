@@ -14,7 +14,7 @@ export function mcpHandler(pkg,orderReport) {
   const id=req?.id;const reply=result=>({jsonrpc:"2.0",id,result});const err=(code,message)=>({jsonrpc:"2.0",id:id??null,error:{code,message}});
   if(!req||req.jsonrpc!=="2.0"||typeof req.method!=="string")return err(-32600,"Invalid request");
   if(id===undefined)return null;
-  if(req.method==="initialize"){initialized=true;return reply({protocolVersion:"2025-03-26",capabilities:{tools:{},resources:{}},serverInfo:{name:"prontoagente-ecef-demo",version:"0.4.0"}});}
+  if(req.method==="initialize"){initialized=true;return reply({protocolVersion:"2025-03-26",capabilities:{tools:{},resources:{}},serverInfo:{name:"prontoagente-ecef-demo",version:"0.5.0"}});}
   if(req.method==="ping")return reply({});
   if(!initialized)return err(-32002,"Initialize first");
   if(req.method==="tools/list")return reply({tools:list});
